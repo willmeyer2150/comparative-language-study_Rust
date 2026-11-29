@@ -47,7 +47,11 @@ Even in the most basic lines of code, while Rust achieves the same basic functio
 
 ## Rust's programming features
 
+- features
+
 ### Types and Values
+
+#### Static Typing and Type Inference
 
 **Concept**
 Explain the Rust feature accurately.
@@ -123,9 +127,9 @@ Program output:
 error: could not compile `incompatible_assignment` (bin "incompatible_assignment") due to 1 previous error
 ```
 
-### Primitive Types and Literals
+#### Primitive Types and Literals
 
-#### Scalar Types
+**Scalar Types Introduction**
 
 - A scalar type represents a single value. 
 - There are four primary scalar types:
@@ -135,7 +139,7 @@ error: could not compile `incompatible_assignment` (bin "incompatible_assignment
 3. booleans
 4. characters
 
-#### Integer Types
+##### Integer Types
 
 | Length | Signed | Unsigned |
 |---|---|---|
@@ -146,14 +150,11 @@ error: could not compile `incompatible_assignment` (bin "incompatible_assignment
 | 128-bit | i128 | u128 |
 | Architecture-dependent | isize | usize|
 
-- What happens when arithmetic overflows?
-- How does Rust compare with C++?
-- What does Python do differently with integer size?
-
 **Concept:** 
 
 - Rust provides fixed-width signed and unsigned integer types.
 - Signed and unsigned values are distinct.
+- Arithmetic overflows
 
 **Small example:** 
 
@@ -203,6 +204,7 @@ Program output:
 - Rust provides fixed width integer types such as u8 and i32.
 - C++ provides fixed width types such as std::uint8_t, when made available. Unsigned arithmetic wraps, while signed overflow has problematic or undefined behavior.
 - Python integers can grow beyond ordinary machine word limits, subject to available memory, so they do not normally overflow at 255 merely because the value is an integer.
+- Integer overflow
 
 **Consequence:** 
 
@@ -210,7 +212,7 @@ Program output:
 - Tradeoff is that programmers must choose suitable types and handle range limits.
 - Rust's debug and release mode differences also mean that explicit methods such as checked_add, wrapping_add or saturating_add are preferred when overflow behavior matters.
 
-#### Floating-Point Types
+##### Floating-Point Types
 
 **Concept**
 
@@ -218,6 +220,7 @@ Program output:
     - f32 = 32 bits in size
     - f64 = 64 bits in size (default type). On modern CPU's, it's roughly the same speed as f32, but more precise.
 - All floating-point types are signed
+- Conversions will be fully analyzed later in Implicit and Explicit Conversions.
 
 **Small Example**
 
@@ -264,7 +267,7 @@ Program output:
 - Puts more pressure on the programmer to resolve type differences manually.
 - f64 provides greater precision than f32 at the cost of twice the storage size, although performance depends on the hardware and the workload.
 
-#### Booleans
+##### Booleans
 
 **Concept**
 
@@ -321,15 +324,153 @@ if 1 {
 - Rust has stricter Boolean conditions preventing accidental use of integers, pointers or custom objects asconditions.
 - Rust improves clarity and can prevent unintended behavior, although it requires more explicit code than C++.
 
-#### Characters Types
+##### Characters Types
 
 **Concept**
 
+- Rust's char type is not only the language's most primitive alphabetic type, it also represents one Unicode scalar value, including letters, symbols, emoji, whitespace, and control characters.
+- `char` literals are specified with single quotation markets.
+- String literals use double quotation marks.
+- Rust's `char` type is 4 bytes in size and represents a Unicode scalar value, which means it can represent a lot more than just ASCII.
+
+Valid `char` values in Rust:
+
+    - Accented letters
+    - Chinese, Japanese and Korean characters
+    - emojis
+    - zero-width spaces
+
+- Unicode scalar values range from U+0000 to U+D7FF and U+E000 to U+10FFFF inclusive.
+    - A character isn't really a concept in Unicode, so special handling is needed for storing UTF-8 Encoded text with strings.
+    - Unicode scalar values exclude the surrogate range U+D800–U+DFFF.
+
 **Small Example**
+
+This example demonstrates declaring char values:
+
+```rust
+fn main() {
+    let c = 'z'; // implicit declaration
+    let z: char = 'ℤ'; // with explicit type annotation
+    let heart_eyed_cat = '😻';
+    println!("c = {}, z = {}, heart_eyed_cat = {}", c, z, heart_eyed_cat);
+}
+```
+
+Program output:
+
+```text
+c = z, z = ℤ, heart_eyed_cat = 😻
+```
 
 **Comparison**
 
+- Rust's `char` type is a 4 byte Unicode scalar value, while C and C++ `char` types are 1 byte and their interpretation depends on the character encoding.
+- Rust represents Unicode scalar values directly, but strings still use variable length UTF-8 encoding.
+- Rust is designed to handle full Unicode out of the box including a wide array of special characters.
+- Unlike in C, you cannot perform math directly on a `char`. (e.g., 'a' + 1 will not compile, but you can explicitly convert a `char` to an integer representation if needed).
+
 **Consequence**
+
+- Rust's `char` makes Unicode scalar values easy to represent, but a `char` is not necessarily a understood by the user to be a single character. 
+- Operations involving grapheme clusters, such as accented characters formed from multiple code points or emoji sequences, require additional handling and an understanding of Unicode.
+- UTF-8 also means that string indexing cannot assume one byte per character.
+
+#### Implicit and Explicit Conversions
+
+**Concept**
+
+- Implicit conversion: a broad category when one type becomes another without the programmer writing an explicit conversion.
+- Rust supports a limited form of implicit conversion called coercion.
+- Coercion occurs automatically only in specific contexts and between specific compatible types.
+- Cast: explicit conversion using `as`.
+- Parsing: conversion from text using methods such as .parse().
+- Coercions apply mainly to compatible references and related types, not ordinary numeric conversions.
+- Numeric conversions such as `f32` to `f64` generally require an explicit cast.
+
+```text
+Conversions
+├── implicit conversions
+│   └── Rust coercions
+└── explicit conversions
+    ├── casts with `as`
+    ├── parsing with `.parse()`
+    └── library conversions such as `From` and `TryFrom`
+```
+
+**Small Example**
+
+**Numeric conversion requires an explicit cast**
+
+This program does no compile because Rust will not implicitly convert `f32` to `f64`:
+
+```rust
+fn main() {
+    let x: f64 = 2.0;
+    let y: f32 = 3.0;
+
+    let total = x + y;
+    println!("{total}");
+}
+```
+
+Correct conversion:
+
+```rust
+fn main() {
+    let x: f64 = 2.0;
+    let y: f32 = 3.0;
+
+    let total = x + y as f64;
+    println!("{total}");
+}
+```
+
+Output:
+
+```text
+5
+```
+
+**Reference coercion**
+
+This program compiles because Rust automatically coerces `&String` to `&str` when calling `print_text`
+
+```rust
+fn print_text(text: &str) {
+    println!("{total}");
+}
+
+fn main() {
+    let message = String::from("hello");
+    print_text(&message);
+}
+```
+
+Output:
+```text
+hello
+```
+
+- Numeric conversion: explicit cast required.
+- Reference conversion: limited coercion happens automatically.
+
+**Comparison**
+
+- C++ permits more implicit numeric conversions, such as combining some integer and floating-point types.
+- Python performs numeric conversions dynamically at runtime and does not require variables to have declared static types.
+- Rust restricts implicit conversions and requires numeric casts to be explicit, while still allowing convernient coercions for compatible references.
+
+**Consequence**
+
+- Rust is more restrictive with conversions which has the side effect of making changes more visible and can prevent accidental loss of precision.
+- Reference coercion preserves convenient function calls without requiring the programmer to write every intermediate conversion.
+- The tradeoff is additional syntax when working with different numeric types.
+- Parsing is explicit and fallible, which makes invalid text input something the programmer must handle.
+
+#### Mutable and Immutable Values
+
+#### Value and Reference Behavior
 
 ---
 
