@@ -8,40 +8,212 @@ TBD
 
 ## Introduction to Rust
 
-**working note** 
-Rust is an _ahead-of-time compiled_ language, meaning you can compile a program and give the executable to someone else, and they can run it even without having Rust installed.
-
 **Research Questions**
 How does Rust's ownership, borrowing, and type system impact program safety, design difficulty, and expressiveness compared with C++?
 
 Programming languages have a particularly complex job. Computer programs are rarely built as a simple set of instructions following logical step by step sequential pathways. A programming language must be equiped to meet a vast array of unique requirements. Consider programs that exhibit deeply concurrent behaviors or contain extensive event driven decisions to execute. Building a language to accomodate these requirements needs deeply thought out syntax and symantics. To raise the bar even further, languages must balance their functionality with being reliable, readable, and function efficiently in numerous environments. In this regard, Rust is intergesting and presents an opportunity to investigate the claims that it can provide system's level performance using compile time ownership, borrowing and type checks to prevent many memory safety errors while also providing a high level of memory safety in its framework.
 
-No one would argue that Rust is an easy language to learn. While it provides strong tools in abstraction, performance, resource use, it is widely known to be a language of high effort to learn. To that end, why would you bother to learn Rust when C++ is already a highly capabable lower level language that might be considered good enough when it comes to a balanced approach to performance and readability? That question is one I will try to answer in this investigation. I will look at how Rust balances flexibility and control with its promise of better safety and reliability. It's ownership and borrowing model promises a great usefulness in demanding architectures, so we will run experiements and checks to see if Rust's notariety holds up. 
+No one would argue that Rust is an easy language to learn. While it provides strong tools in abstraction, performance, resource use, it is widely known to be a language of high effort to learn. To that end, why would you bother to learn Rust when C++ is already a highly capabable lower level language that might be considered good enough when it comes to a balanced approach to performance and readability? That question is one I will try to answer in this investigation. I will look at how Rust balances flexibility and control with its promise of better safety and reliability. 
 
 When learning a new language, the first thing you should do is get the computer to do something. Rust's documentation recommends the ubiquitous "Hello, world!" program as useful example to quickly write some code and output to the screen.
 
 `println!("Hello, world!");`
 
-All programs have a standard method of writing to the screen. In C++, `std::cout` essentially does the same task using the stream operator, `<<`, meaning, `insert a stream of characters`. Rust distinguishes itself in this regard by assigning the print task to a macro. The `println!` calls a Rust macro by use of the `!` symbol. It also offers a function version of print which uses the same function name, `println`, but without the `!`. Rust macros are a unique feature that allow the programmer to generate code to extend Rust syntax. 
+All programs have a standard method of writing to the screen. In C++, `std::cout` essentially does the same task using the stream operator, `<<`, meaning, `insert a stream of characters`. Rust distinguishes itself in this regard by assigning the print task to a macro. The `println!` calls a Rust macro by use of the `!` symbol. Rust macros are a unique feature that allow the programmer to generate code to extend Rust syntax. 
 
 Even in the most basic lines of code, while Rust achieves the same basic functionality as C++ in writing to standard output, the statement to execute the instruction is quite different. The syntax looks different and it carries with it a different semantical meaning. The similar functionality paired with quite different execution statements will be a consistent theme in throughout this analysis. Rust attempts to do some very unique things with its methodology that corrects some of the problems with memory leaks and security that C++ is known for. It does this by looking at what C++ already does really well, and adds its own take on how those instructions should be carried out.
 
 ---
 
-## Methods
+## Method
 
-- Tools and versions
-- experiment procedure
-- evidence and comparison criteria
+### Study Design
+
+- This is a qualitative comparative approach.
+- Support for my analysis will come from:
+    - small programming experiments
+    - larger Rust programs
+    - documentation
+    - secondary sources such as essays and videos published by real programmers using Rust
+- Rust is compared with C++ and Python when discussing syntax, typing, memory management, safety, development difficulty, and performance.
+    - Javascript is included only when need to show a contrasting point.
+
+This study will look at the following topics:
+
+- safety and reliability
+- performance and resouce control
+- expressiveness, readability and development difficulty
+- availability and quality of learning resources
+- suitability for real world systems programming
+
+### Comparison Criteria
+
+Each language feature or experiment is evaluated by asking the following:
+
+- What does the language allow the programmer to actually create and how is it expressed?
+- What errors are detected at compile time and runtime?
+- How much actual code is required for manual management of resources?
+- What actual effect do Rust features have on safety and performance?
+- What were my difficulties in implementing or debugging Rust programs?
+- What evidence do I have to support my comparisons?
+
+The difficulty of writing in Rust is based on my own observation from the study. While Rust is commonly known to be a challenging language to master, the point of this analysis is to make claims about performance and/or the real world adoption as supported by documentation or other controlled sources that I could find.
+
+### Programs and Experiments
+
+The experiments are listed in the order of my perception of simplicity to the most complex:
+
+1. "Hello, world!" program to establish the basic Rust toolchain and workflow.
+2. Small focused examples to demonstrate specific features:
+    - types
+    - mutability
+    - ownership
+    - borrowing
+    - copying
+    - error handling
+    - collections
+    - traits 
+    - concurrency
+3. Basic control flow programs like a guessing the number game.
+4. The required common comparison program: a text processing program
+5. A Rust strength program emphasizing ownership, borrowing, resource management and `Result`.
+
+Each experiment records some of the following depending on the issue:
+
+- question
+- prediciton
+- setup
+- procedure
+- conclusion
+- next steps
+
+Experiments are identified by ID's such as E01 and E02.
+
+### Tools and versions
+
+The environment this study was conducted on is:
+
+- macOS Sequoia 15.7.4
+- Rust stable toolchain - get current version
+- `rustc` (version 1.100.0) and Cargo - get current version
+- Visual Studio Code and the terminal
+- Git for tracking source files and changes.
+
+Cargo is used to create, build, run, test, format, and check Rust projects. Programs are tested in debug mode unless a performance comparison specifically requires a release build.
+
+### Evidence gathering procedure
+
+Evidence is collected through the following:
+
+- Rust's official documentation and reference guide.
+- Writing Rust programs and compiling them for experimentation.
+- Evaluating compiler diagnostics and runtime output.
+- Tests and debug/release behaviours
+- Required substantial programs per the project brief
+- Published articles on Rust's technical specifications
+- Documented cases of Rust in real systems
+
+For each experiment, the source code, commands, compiler output, runtime output and observations I make are captured. The results are then compared with equivalent implementations in C++ and sometimes Python or JavaScript where applicable.
+
+AI tools are used to learn syntax, explain the language concepts in a friendlier and more approachable manner when the documentation is not completely clear.
 
 ---
 
 ## Rust Implementation and toolchain
 
-- compilation
-- Cargo
-- modules
-- tests
+### Installation
+
+- `Rustup` is the standard toolchain installer and manager on both Linux or macOS systems.
+- Users can select stable, beta or nightly versions.
+- On macOS, Rustup can be installed from the command line:
+
+`$ curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh`
+
+- Building executables requires a linker. On macOS, Apple's command line tools provide the necessary compiler and linker toolchain.
+- Some Rust programs use C dependencies, so a C Compiler may also be needed.
+- Windows installations are availabe, but this study will focus on macOS.
+
+### Compilation
+
+- Rust is an ahead-of-time compiled language which means before a Rust program runs, its source code is translated directly into native machine code using the official Rust compiler (rustc).
+- Similar to C++ in this regard
+- Unlike Python or JavaScript are both just-in-time compiled languages which means they use runtime execution.
+    - Both are interpreted.
+- Rust programs produce a standalone binary executable that generally do not require Rust or Cargo to be installed to run.
+    - It can depend on OS libraries.
+
+### Cargo
+
+- Cargo is Rust's build system and package manager.
+- It builds code, downloads libraries code depends on, and builds those libraries (dependencies).
+
+Creating a new project with Cargo:
+
+```bash
+cargo new hello_cargo
+cd hello_cargo
+```
+
+- Cargo creates a `Cargo.toml` file and a `src` directory with a `main.rs` file inside.
+- Cargo also generates a new Git repository along with a .gitignore file.
+- Git files won't be generated if running `cargo new` within an existing Git repository.
+- To explicitly select Git, use:
+
+```bash
+cargo new --vcs=git
+```
+
+Important Cargo Commands
+
+- `cargo new` creates a project.
+- `cargo build` builds a project.
+- `cargo run` builds and runs a project.
+- `cargo check` checks for many errors without producing an executable.
+    - It is usually faster than `cargo build` as it does not perform the final code generation step.
+    - Does not catch every possible build-time or code generation issue.
+- Cargo stores build results in target/debug by default.
+    - Release builds go in target/release.
+
+### Packages, Crates and Modules
+
+#### Packages
+
+- A package is a bundle of one or more crates that provides a set of functionality.
+- It contains a Cargo.toml file describing how Cargo builds its crates.
+- A package can contain multiple binary crates and at mostone library crate. 
+    - It msut contain at least one crate.
+
+#### Crates 
+
+- A crate is the smallest unit of code the compiler considers at a time. 
+    - It can contain modules defined in one or more files.
+- Crates come in two forms:
+    - Binary crates compile to executables and have a main function.
+    - Library crates provide functionality for other code and do not have a main function.
+- A crate root is the source file where the compiler starts building a crate:
+    - src/main.rs is the conventional root for a binary crate.
+    - src/lib.rs is the conventional root for a library crate.
+
+#### Modules and Use
+
+- Modules organize code within a crate and control its scope and privacy.
+- Declare new module with `mod`.
+- Items are private by default. Use `pub mod` to make a module pbulci.
+    - Items inside it must also be declared `pub` to be public.
+- A public module can still contain private implementation details.
+    - Mark internal details `pub` as well to make explicitly public.
+- The `use` keyword brings a path into scope as a shortcut, reducing repetition.
+- Modules let us organize code within a crate for readability and easy reuse. 
+    - Defines which parts of it other code can access.
+
+
+#### Paths
+
+- A path names an item, such as a module, function, or struct
+- Paths let code refer to items within a crate, subject to privacy rules.
+- Use `use` to bring a path into scope and `pub` to make an item public.
+
+### Tests
 
 ---
 
@@ -470,13 +642,105 @@ hello
 
 #### Mutable and Immutable Values
 
+**Concept**
+
+- Rust bindings are immutable by default: once a value is assigned to a binding, that binding cannot be reassigned or used to mutate the value.
+- Add `mut` to a binding when its value needs to change.
+- Mutability belongs to the binding, rather than being a general property of the value’s type. For example, `let mut x = 5;` allows x to change, while `let x = 5;` does not.
+- Shadowing with a new `let` binding can give a name a new value without making the original binding mutable.
+
+**Small Example**
+
+```rust
+fn main() {
+    let fixed = 5;
+    // fixed = 6; // Uncomment this line for a mutability error: cannot assign twice to immutable variable
+
+    let mut changing = 5;
+    changing = 6;
+
+    let fixed = fixed + 1; // New binding shadows the earlier `fixed`
+
+    println!("fixed: {fixed}, changing: {changing}");
+}
+```
+
+**Comparison**
+
+- Rust: Bindings are immutable by default; `mut` explicitly allows reassignment or mutation.
+- Python: A name can generally be rebound without a declaration such as `mut`. The distinction between rebinding a name and mutating an object still matters.
+- C++: Variables are generally mutable by default; const makes a variable immutable. Rust uses the opposite default.
+
+**Consequence**
+
+- Immutable by default bindings make unintended changes harder and make code easier to reason about.
+- When a value is meant to change, `mut` makes that intent visible in the code.
+- The rule applies to the binding itself; interior mutability and mutable references introduce more advanced cases that could be discussed separately.
+
 #### Value and Reference Behavior
+
+**Concept**
+
+- Explain how Rust distinguishes values, bindings, ownership, and references.
+- Describe moves: assigning or passing a non-`Copy` value transfers ownership.
+- Contrast borrowing with ownership transfer:- 
+    - &T creates a shared, read-only reference.
+    - &mut T creates an exclusive, mutable reference.
+- Note that references borrow a value; they do not own it.
+
+**Small Example**
+
+```rust
+fn describe(text: &String) {
+    println!("{text}");
+}
+
+fn main() {
+    let message = String::from("hello");
+    describe(&message);
+    println!("{message}"); // still usable: describe borrowed it
+}
+```
+
+Contrasted with a move:
+
+```rust
+fn take_ownership(text: String) {
+    println!("{text}");
+}
+
+fn main() {
+    let message = String::from("hello");
+    take_ownership(message);
+    // println!("{message}"); // error: ownership moved
+}
+```
+
+**Comparison**
+
+- Compare Rust’s behavior with a language that passes or assigns references implicitly, such as Java or Python.
+- Ask:
+    - Does assignment copy the value, transfer ownership, or copy a reference?
+    - Does a function call transfer ownership or borrow?
+    - Can the called function change the caller’s data?
+- Clarify that Rust references are explicit in the type and call expression, while languages such as Java and Python generally hide reference use for objects.
+
+**Consequence**
+
+- Ownership makes it clear which part of a program is responsible for a value and when it can be used.
+- Borrowing allows functions to access data without taking ownership.
+- Rust’s borrowing rules prevent dangling references and restrict conflicting access at compile time.
+- This can improve memory safety, while requiring programmers to make data access and mutation more explicit.
 
 ---
 
 ### Variables
 
-Rust makes variables immutable by default, but sometimes a programmer may want to change that functionality for greater flexibility. Rust makes this choice to encourage the programmer to write code in a way that takes advantage of the safety and easy concurrency the language offers. 
+#### Variable declarations
+
+- Rust variables are immutable by default. 
+- Rust gives the programmer the option to explicitly make variables mutable.
+ - This choice to encourages the programmer to write code in a way that takes advantage of the safety and easy concurrency the language offers. 
 
 Immutable Variable Syntax Declartion:
 
@@ -488,22 +752,129 @@ Mutable Variable Syntax Declaration:
 
 `let mut x = 5;`
 
+**Concept**
 
-- Control Flow
-- Functions and closures
-- Collections and User-Defined Types
-    - Structures
-    - Records
-    - Classes
-    - Enumerations: (often called an `Enum`) A Type that can be in one of multiple possible states.
-        - Each possible state is a variant. 
-    - Algebraic Data Types
-- Abstraction and Polymorphism
-- Errors and Missing Values
-    - How a caller is expected to respond to an operation that can fail
-        - Handling potential failure with `Result`
-            - Result's variants are `ok` and `Err` 
-            - An instance of Result has an expect method that you can call.
+**Small Example**
+
+**Comparison**
+
+**Consequence**
+
+#### Local and Global Scope
+
+**Concept**
+
+**Small Example**
+
+**Comparison**
+
+**Consequence**
+
+#### Shadowing
+
+**Concept**
+
+**Small Example**
+
+**Comparison**
+
+**Consequence**
+
+#### The lifetime of a variable or object
+
+**Concept**
+
+**Small Example**
+
+**Comparison**
+
+**Consequence**
+
+#### When values are copied, shared, moved, or destroyed
+
+**Concept**
+
+**Small Example**
+
+**Comparison**
+
+**Consequence**
+
+### Control Flow
+
+#### Conditional statements or expressions
+
+#### Loops, recursion, or both
+
+#### Pattern matching, when supported
+
+#### The language’s alternative when a familiar control structure is absent
+
+### Functions
+
+#### Function declarations and calls
+
+#### Parameter passing and return values
+
+#### Recursion
+
+#### Functions as values
+
+#### Closures
+
+#### Higher-order functions
+
+### Collections and User-Defined Types
+
+#### The principal collection types, such as arrays, lists, slices, maps, or dictionaries
+
+#### Structures, records, classes, enumerations, or algebraic data types
+
+#### Collection mutability and copying behavior
+
+#### The mechanisms used to model related kinds of values
+
+### Abstraction and Polymorphism
+
+#### Generic programming
+
+#### Interfaces, traits, protocols, or type classes
+
+#### Inheritance or the language’s alternative to inheritance
+
+#### How the language separates an abstraction from its implementation
+
+### Errors and Missing Values
+
+#### Exceptions, error values, or result types
+
+#### The representation of an absent value
+
+#### Compile-time and runtime error detection
+
+#### How a caller is expected to respond to an operation that can fail
+
+### Memory and Resource Management
+
+#### Garbage collection, automatic reference counting, ownership, or another strategy
+
+#### The lifetime of dynamically created objects
+
+#### How the language releases resources
+
+#### Common memory or resource-management errors that the language prevents or permits
+
+### Concurrency
+
+#### Threads, tasks, goroutines, channels, actors, or other concurrency mechanisms
+
+#### How concurrent activities communicate or synchronize
+
+#### Whether the language helps prevent data races
+
+#### A small concurrency example when concurrency is a central feature of the language
+
+---
 
 ## Rust's Distinctive Features
 
