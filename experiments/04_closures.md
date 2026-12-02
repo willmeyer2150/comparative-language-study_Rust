@@ -4,7 +4,7 @@ Experiment ID: E04
 Date added: 2026-11-30
 Status: Complete
 
-**Question:** What are you trying to find out?
+**Question:** 
 
 How does Rust use a closure with a higher order funciton to process a collection?
 
@@ -25,20 +25,7 @@ I expect .filter() to keep scores greater than or equal to 70 and discard lower 
 
 **Program**
 
-```rust
-fn main() {
-    let scores = vec![72, 85, 91, 64, 88];
-
-    let passing_scores: Vec<i32> = scores
-        .iter()
-        .copied()
-        .filter(|score| *score >= 70)
-        .collect();
-
-    println!("Passing scores: {:?}", passing_scores);
-    println!("Scores: {:?}", scores);
-}
-```
+[View the Rust source program](../programs/feature-examples/examples/closures.rs)
 
 **Build and Run Command**
 
@@ -46,11 +33,7 @@ fn main() {
 cargo run --example closures
 ```
 
-**Evidence to Capture**
-
-- Save the project and run it.
-
-Terminal Ouput:
+**Output**:
 
 ```text
 Scores: [72, 85, 91, 64, 88]
@@ -74,5 +57,5 @@ This experiment is designed to show that a Rust closure can provide a condition 
 
 **Next Steps**
 
-Capture this experiment in my report.
+Move on to user-defined datatypes.
 
