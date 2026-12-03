@@ -45,6 +45,30 @@ Intentional compile time ownership error by attempting to access a vector from `
 - Because `Vec<String>` does not implement `Copy`, the original `fruits` variable cannot be used afterward.
 - Rust detects this at compile time and suggests borrowing the vector or cloning it.
 
+**Comparison**
+
+- Passing `fruits` transfers ownership. The original variable cannot be used afterward.
+- Passing `&fruits` borrows the vector. The function can inspect it, and `main` retains ownership.
+- Passing `fruits.clone()` creates an independent copy. The function receives its own vector, while the original remains usable.
+
+Borrowing avoids copying but restricts what the funciton can do. Cloning preserves independent ownership but may use more memory and processing time.
+
+The three different calls:
+
+```rust
+receive_inventory(fruits);          // move
+receive_inventory(&fruits);         // borrow
+receive_inventory(fruits.clone());  // clone
+```
+
+The function parameters would need to match each version:
+
+```rust
+fn receive_inventory(inventory: Vec<String>)    // move
+fn receive_inventory(inventory: &Vec<String>)   // borrow
+fn receive_inventory(inventory: Vec<String>)    // clone at call site
+```
+
 **Conclusion** 
 
 Passing a `Vec<String>` by value transfers ownership of the vector to the receiving function. Because `Vec<String>` does not implement `Copy`, the original variable cannot be used afterward. Rust detects this at compile time before the program runs.
