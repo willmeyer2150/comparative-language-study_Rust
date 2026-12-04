@@ -1,1 +1,2 @@
-/docs
+# Rust build artifacts
+target/
