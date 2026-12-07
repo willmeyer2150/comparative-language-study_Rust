@@ -1,6 +1,6 @@
+use std::collections::HashMap;
 use std::env;
 use std::fs;
-use std::collections::HashMap;
 
 struct Statistics {
     total_words: usize,
@@ -11,7 +11,7 @@ struct Statistics {
     highest_frequency: usize,
 }
 
-fn print_report(filename: &str, statistics: &Statistics){
+fn print_report(filename: &str, statistics: &Statistics) {
     println!("Text Analysis Report");
     println!("File: {}", filename);
     println!();
@@ -67,8 +67,8 @@ fn tokenize(text: &str) -> Vec<String> {
             if !current_word.is_empty() && next_is_alphabetic {
                 current_word.push(character);
             } else if !current_word.is_empty() {
-                    words.push(std::mem::take(&mut current_word));
-                }
+                words.push(std::mem::take(&mut current_word));
+            }
         } else {
             if !current_word.is_empty() {
                 words.push(std::mem::take(&mut current_word));
@@ -98,7 +98,7 @@ fn count_words(words: &[String]) -> HashMap<String, usize> {
 // ============== Statistics functions ===============
 
 // Average word length
-fn average_word_length(words: &[String])-> f64 {
+fn average_word_length(words: &[String]) -> f64 {
     if words.is_empty() {
         return 0.0;
     }
@@ -108,7 +108,7 @@ fn average_word_length(words: &[String])-> f64 {
     for word in words {
         character_count += word.chars().count();
     }
-    character_count as f64 /  words.len() as f64
+    character_count as f64 / words.len() as f64
 }
 
 // Longest word
@@ -118,13 +118,11 @@ fn longest_word(words: &[String]) -> Option<&String> {
     }
 
     let mut longest: Option<&String> = None;
-    
+
     for word in words {
         let should_replace = match longest {
             None => true,
-            Some(current_longest) => {
-                word.chars().count() > current_longest.chars().count()
-            }
+            Some(current_longest) => word.chars().count() > current_longest.chars().count(),
         };
 
         if should_replace {
@@ -135,30 +133,25 @@ fn longest_word(words: &[String]) -> Option<&String> {
 }
 
 // Use Option because an empty map has no most frequent word.
-fn highest_frequency(
-    frequencies: &HashMap<String, usize>
-) -> Option<(&String, usize)> {
+fn highest_frequency(frequencies: &HashMap<String, usize>) -> Option<(&String, usize)> {
     // highest count first
     // alphabetically earliest word wins ties
 
     let mut highest: Option<(&String, usize)> = None;
 
-    for (word,count) in frequencies {
+    for (word, count) in frequencies {
         match highest {
             None => {
                 highest = Some((word, *count));
             }
 
             Some((current_word, current_count))
-                if *count > current_count 
-                    || (*count == current_count && word < current_word) => 
+                if *count > current_count || (*count == current_count && word < current_word) =>
             {
                 highest = Some((word, *count));
             }
 
-            _ => {
-                
-            }
+            _ => {}
         }
     }
 
@@ -211,7 +204,7 @@ mod tests {
 
     #[test]
     fn calculate_average_word_length() {
-        let words = vec![String::from("rust"), String::from("is"),];
+        let words = vec![String::from("rust"), String::from("is")];
         assert_eq!(average_word_length(&words), 3.0);
     }
 
@@ -224,7 +217,7 @@ mod tests {
 
     #[test]
     fn finds_longest_word() {
-        let words = vec![String::from("rust"), String::from("language"),];
+        let words = vec![String::from("rust"), String::from("language")];
         assert_eq!(longest_word(&words), Some(&String::from("language")));
     }
 
@@ -237,8 +230,8 @@ mod tests {
     #[test]
     fn counts_repeated_words() {
         let words = vec![
-            String::from("rust"), 
-            String::from("rust"), 
+            String::from("rust"),
+            String::from("rust"),
             String::from("safe"),
         ];
 
@@ -249,7 +242,7 @@ mod tests {
     }
 
     #[test]
-    fn finds_highest_fequency_word() {
+    fn finds_highest_frequency_word() {
         let words = vec![
             String::from("rust"),
             String::from("rust"),
@@ -269,7 +262,7 @@ mod tests {
 fn main() {
     // gets the command line arguments and stores them in Vec<String>
     let arguments: Vec<String> = env::args().collect();
-    
+
     // Checks for the program name plus one file name.
     // The filename is at arguments[1]
     if arguments.len() != 2 {
@@ -291,7 +284,7 @@ fn main() {
     println!(
         // contents.chars().count() counts Unicode characters.
         "Read {} characters from '{}'.",
-        contents.chars().count(), 
+        contents.chars().count(),
         filename
     );
 

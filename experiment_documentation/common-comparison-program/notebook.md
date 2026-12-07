@@ -2,9 +2,9 @@
 
 ## 1. Experiment Objective
 
-This program implements a common text-processing program in Rust for comparison with implementations in other languages. The intended final program will read a text file, break it into normalized words, count word frequencies, compute statistics, and display a formatted summary report.
+This program implements a common text-processing program in Rust for comparison with implementations in other languages. The program reads a text file, breaks it into normalized words, counts word frequencies, computes statistics, and displays a formatted summary report.
 
-This Rust program will compare file input and invalid input handling, strings, collections, functions, statistics, and output formatting. It is based on the CS315 Project 03 Phase 2, but is simplified by using a standard frequency table rather than the binary search tree or priority queue. 
+This Rust program compares file input and invalid input handling, strings, collections, functions, statistics, and output formatting. It is based on the CS315 Project 03 Phase 2, but is simplified by using a standard frequency table rather than the binary search tree or priority queue.
 
 This program adapts the tokenization of words and the frequency analysis from
 CS315 Project 03 Phase 2. The original project used a scanner, binary search
@@ -21,7 +21,7 @@ Completed:
 - average word length
 - longest word
 - highest-frequency word
-- unit tests for counting and highest frequency
+- unit tests for counting and highest-frequency selection
 - fix final statistics integration in main
 - unit tests for count_words
 - unit tests for highest_frequency
@@ -31,8 +31,6 @@ Completed:
 Optional polish (incomplete):
 
 - sorted frequency rows or top-frequency-word list
-- final integration tests for missing and invalid command-line input
-- final integration tests for missing files
 - optional edge-case tests for empty frequency maps and frequency ties
 
 ## 2. Common Program Requirements
@@ -92,13 +90,13 @@ It uses a `peekable` character iterator to inspect the character following an ap
 
 ### Output
 
-The summary statistics report will include the following:
+The summary statistics report includes the following:
 
 - The input filename
-- The total wordcount
+- The total word count
 - The unique word count
 - The average word length
-- Most frequent words.
+- Most frequent word.
 
 ## 4. Rust Implementation Plan
 
@@ -133,7 +131,7 @@ Each closure performs one small operation:
 - `split` identifies separators
 - `filter` removes empty pieces
 - `map` normalizes each word
-- `collect` builds the final `Vec<String>
+- `collect` builds the final `Vec<String>`
 
 Rules planned for the program:
 
@@ -150,7 +148,7 @@ The scanner maintains a current word and examines the next character when it see
 
 ### Stage 4: Frequency counting
 
-- Words counts will be stored in: `HashMap<String, usize>`
+- Word counts will be stored in: `HashMap<String, usize>`
 - For every token, word counts will be incremented using the `HashMap` entry API.
 - `count_words()` demonstrates borrowing and ownership
 
@@ -158,7 +156,7 @@ The scanner maintains a current word and examines the next character when it see
 fn count_words(words: &[String]) -> HashMap<String, usize>
 ```
 
-This function borrows the word list instead of taking ownership. It utilizes `clone()` on each word only when the word much become an owned key in the `HashMap`.
+This function borrows the word list instead of taking ownership. It utilizes `clone()` on each word only when the word must become an owned key in the `HashMap`.
 
 The `HashMap::entry` expresses the counting operation directly.
 
@@ -179,11 +177,11 @@ This says that if a word is new, insert `0`; then increment the resulting mutabl
 4. longest word
 5. highest frequency word and its count
 
-- Every input must produce zero counts, an average lenght of `0.00`, and `none` for statistics that do not have a meaningful result. 
+- Empty input must produce zero counts, an average length of `0.00`, and `none` for statistics that do not have a meaningful result.
 
 ### Stage 6: Sorting
 
-The frequency table will be converted into a vector of word-count pairs and sorted by:
+If sorted frequency rows are added later, the frequency table will be converted into a vector of word-count pairs and sorted by:
 
 1. frequency descending
 2. word alphabetically for ties
@@ -192,13 +190,13 @@ This produces deterministic output even though `HashMap` iteration order is not 
 
 ### Stage 7: Report formatting
 
-The program will print a clearly labeled report containing the filename, summary statistics, and top frequency words.
+The program prints a clearly labeled report containing the filename and summary statistics. Sorted frequency rows are not currently included.
 
-This plan uses a `HashMap` because the standard library provides an `Entry` API designed for insert in in place and then update the values. [Rust `HashMap` documentation](https://doc.rust-lang.org/std/collections/struct.HashMap.html)  
+This plan uses a `HashMap` because the standard library provides an `Entry` API designed to insert in place and then update values. [Rust `HashMap` documentation](https://doc.rust-lang.org/std/collections/struct.HashMap.html)  
 
 For deterministic output, the map entries should be copied into a `Vec` and sorted with a slice sorting method such as `sort_by`. [Rust slice sorting documentation](https://doc.rust-lang.org/std/primitive.slice.html)
 
-The program constructs a `Statistics` value and passes it by reference to `print_report`. The report function is responsbile for presentation, while `main` coordinates reading, processing, and report generation.
+The program constructs a `Statistics` value and passes it by reference to `print_report`. The report function is responsible for presentation, while `main` coordinates reading, processing, and report generation.
 
 The report currently displays the filename, total words, unique words, average word length, longest word, and most frequent word with its count.
 
@@ -238,7 +236,7 @@ Read 56 characters from 'input/sample.txt'.
 
 #### Problems or revisions:
 
-The intial usage message said <input-files> even though the program accepts one file. It was updated to `<input-file>`.
+The initial usage message said `<input-files>` even though the program accepts one file. It was updated to `<input-file>`.
 
 ### 5.2 File reading
 
@@ -331,7 +329,7 @@ The program now computes and reports total words, unique words, average word len
 
 ### 5.6 Formatted output
 
-`print_report` receives `&Statistics` and formatst the completed analysis. It uses `match` to display either an optional word or `none` for empty input.
+`print_report` receives `&Statistics` and formats the completed analysis. It uses `match` to display either an optional word or `none` for empty input.
 
 Sorted frequency rows have not yet been added.
 
@@ -344,14 +342,14 @@ Sorted frequency rows have not yet been added.
 | `input/punctuation_only.txt` | Zero-word result | 0 characters, 0 words, 0 unique words | Pass |
 | `tokenizes_and_lowercases_words` | Normalize capitalization | Unit test passed | Pass |
 | `ignores_punctuation_only_input` | Return no tokens | Unit test passed | Pass |
-| No filename | Usage message and nonzero exit | Not recorded yet | Pending |
-| Two filenames | Usage message and nonzero exit | Not recorded yet | Pending |
-| Missing file | Read error and nonzero exit | Not recorded yet | Pending |
+| No filename | Usage message and nonzero exit | Usage message, exit status 1 | Pass |
+| Two filenames | Usage message and nonzero exit | Usage message, exit status 1 | Pass |
+| Missing file | Read error and nonzero exit | Read error, exit status 1 | Pass |
 | `counts_repeated_words` | Count each word accurately | Unit test passed | Pass |
 | `finds_highest_frequency_word` | Return word and count | Unit test passed | Pass |
 | Empty frequency map | Return `None` | Not tested yet | Pending |
 | Equal-frequency words | Select alphabetically earlier word | Not tested yet | Pending |
-| Sample integration run | Print all current statistics | 10 words, 5 unique, average 3.8, longest `hello`, most frequent `rust` with count 4 | Pass |
+| Sample integration run | Print all current statistics | 10 words, 5 unique, average 3.80, longest `hello`, most frequent `rust` with count 4 | Pass |
 | Empty-file integration run | Zero counts and no optional words | 0 words, 0 unique words, average 0.00, longest none, most frequent none | Pass |
 
 ## 7. Rust Features Observed
@@ -361,7 +359,7 @@ Sorted frequency rows have not yet been added.
 - `String` owns dynamically sized text data.
 - `Result<T, E>` makes file-reading failure explicit in the function type.
 - `match` handles the two `Result` variants.
-- Iterator methods and closures express the tokenization pipeline.
+- A `peekable` character iterator and lookahead handle the tokenization rules.
 - `HashMap<String, usize>` stores mutable word counts.
 - `#[cfg(test)]` compiles the unit-test module for test builds.
 
@@ -376,9 +374,9 @@ vector of owned words (`Vec<String>`), and a map from owned words to counts
 ### Collections
 
 The program uses `Vec<String>` for ordered words and
-`HashMap<String, usize>` for frequencies. The map is appropriate for counting,
-but its iteration order is not the desired report order; a later stage must
-copy entries into a vector and sort them.
+`HashMap<String, usize>` for frequencies. The map is appropriate for counting.
+The current report displays only the highest-frequency word, so sorted map rows
+are not currently needed.
 
 ### Functions
 
@@ -398,18 +396,15 @@ Rust represents file-reading failure through `Result<String, std::io::Error>`. T
 
 ### Output formatting
 
-Current output is provisional and reports character count, total word count,
-and unique word count. The final report will add statistics and sorted
-frequency rows.
+The current output reports character count, total words, unique words, average length, longest word, and most frequent word.
 
 ### Tradeoffs
 
 ## 9. Final Evaluation
 
-Evaluation is not complete. The implementation currently satisfies the file
-input, basic invalid-file handling, tokenization, collection, function, and
-basic output portions of the brief. Sorting, statistics, final formatting, and
-internal-apostrophe handling remain outstanding.
+The implementation satisfies the file input, invalid-file handling,
+tokenization, collection, function, statistics, and formatted-output portions
+of the brief. Sorted frequency rows remain optional and are not implemented.
 
 | Command | Expected behavior | Result | Exit status |
 |---|---|---|---:|
