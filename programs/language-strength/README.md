@@ -258,7 +258,7 @@ The design adds thread management overhead, so it may not improve performance fo
 
 ---
 
-## 7. Comparison with C++ or Python
+## 7. Comparison with Python
 
 This comparison focuses on error handling and concurrent file processing.
 
