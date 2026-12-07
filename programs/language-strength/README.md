@@ -340,45 +340,36 @@ The program also handles the worker result in `main()` and reports an error when
 
 ---
 
-========== TBD below this =========
-
-## 10. Testing and Evidence
+## 10. Testing
 
 ### Tests performed
 
 | Test | Command or input | Result |
-| ------------------------ | ----------------- | ---------- |
-| Normal input | `[command/input]` | `[result]` |
-| Empty input | `[command/input]` | `[result]` |
-| Invalid input | `[command/input]` | `[result]` |
-| Missing file or argument | `[command/input]` | `[result]` |
-| Unit tests | `cargo test` | `[result]` |
-
-### Test limitations
-
-[State what was not tested or what the tests do not prove.]
-
-For benchmarked programs:
-
-- Input files: `[files]`
-- Sequential runs: `[number]`
-- Parallel runs: `[number]`
-- Measurement method: `[method]`
-- Result: `[brief result]`
-- Interpretation: [Avoid claiming a speedup unless the evidence supports it.]
+|---|---|---|
+| Normal input | `cargo run -- input/mixed.log` | 3 valid entries; one of each category |
+| Empty input | `cargo run -- input/empty.log` | Zero entries and zero malformed lines |
+| Malformed input | `cargo run -- input/malformed.log` | 2 valid entries and 2 malformed entries |
+| Missing file | `cargo run -- input/missing.log` | Worker reports a file-reading error |
+| Multiple files | `cargo run -- input/mixed.log input/malformed.log input/empty.log` | One summary produced for each file |
+| Unit tests | `cargo test` | 10 tests passed |
 
 ---
 
 ## 11. Limitations and Possible Improvements
 
-The current program does not yet:
+The current program does not:
 
-- [Limitation]
-- [Limitation]
-- [Limitation]
+- validate timestamp syntax;
+- report the line numbers of malformed entries in the final summary;
+- combine all file summaries into one grand total;
+- limit the number of worker threads;
+- benchmark sequential and parallel performance.
 
 Possible future improvements include:
 
-- [Improvement]
-- [Improvement]
-- [Improvement]
+- validating timestamps;
+- storing malformed line numbers and error categories;
+- adding a combined summary;
+- using a bounded thread pool;
+- adding a performance benchmark;
+- improving report formatting.
