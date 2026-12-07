@@ -58,7 +58,7 @@ The practical problem is that large log files are tedious to inspect manually wh
 
 ### Requirements
 
-- Rust toolchain: `rustc`and `Cargo`
+- Rust toolchain: `rustc` and `Cargo`
 - No external dependencies
 
 ### Build
