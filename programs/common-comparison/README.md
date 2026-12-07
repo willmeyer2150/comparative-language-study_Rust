@@ -36,7 +36,7 @@ The program demonstrates file input, command-line validation, strings, collectio
 
 ## 2. What the Program Does
 
-This Rust program reads exactly one user-supplied UTF-8 text file and analyzes its words. It validates the command-line arguments, reports errors when the file cannot be read, tokenizes the text, converts alphabetic characters to lowercase, treats punctuation and whitespace as separators, and preserves apostrophes only when they occur between alphabetic characters. It then counts word frequencies with a `HashMap<String, usize>` and calculates summary statistics.
+This Rust program reads exactly one UTF-8 text file supplied by the user and analyzes its words. It validates the command-line arguments, reports errors when the file cannot be read, tokenizes the text, converts alphabetic characters to lowercase, treats punctuation and whitespace as separators, and preserves apostrophes only when they occur between alphabetic characters. It then counts word frequencies with a `HashMap<String, usize>` and calculates summary statistics.
 
 The program at a glance:
 
@@ -49,7 +49,7 @@ The program at a glance:
 
 ### Problem or question solved
 
-This program solves the text-processing problem of summarizing word usage in a text file. It also provides a basis for comparing how Rust handles strings, collections, borrowing, ownership, explicit error handling, optional values, and unit testing compared with C++ or Python.
+This program solves the text-processing problem of summarizing word usage in a text file. It also provides a basis for comparing how Rust handles strings, collections, borrowing, ownership, explicit error handling, optional values, and unit testing compared with Python.
 
 For example:
 
@@ -75,6 +75,8 @@ Run these commands from:
 ```text
 programs/common-comparison
 ```
+
+For a standard build:
 
 ```bash
 cargo build
@@ -245,7 +247,7 @@ Treating internal apostrophes as part of a word produces more intuitive results 
 
 Both Python and Rust can easily create programs to read a text file, normalize words, count frequencies, and calculate summary statistics. The strong contrast points relate to how Rust handles ownership and collections. 
 
-Additionally, error handling and file read erros is another area where Rust and Python differ. While Python uses exceptions with `try`/`except`, Rust requires explicit handling of file read errors through `Result`.
+Additionally, error handling and file read errors is another area where Rust and Python differ. While Python uses exceptions with `try`/`except`, Rust requires explicit handling of file read errors through `Result`.
 
 ### Top Comparisons
 
