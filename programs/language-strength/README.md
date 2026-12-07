@@ -207,7 +207,7 @@ For each successfully read file, the program reports:
 If a file cannot be read, the worker reports an error:
 
 ```text
-Worker could not read its file: No such file or directory (os error 2)
+Worker could not read 'input/missing.log': No such file or directory (os error 2)
 ```
 
 The normal file analysis results are expected output. The missing-file message is error output.
