@@ -10,6 +10,10 @@ The project investigates the Rust programming language through three connected p
 
 The documentation found in the individual program directories explains each program's purpose. Each will cover build and run commands, sample input and output, Rust features, design decisions, comparisons with C++ or Python, development challenges, and the useful language features learned.
 
+## AI Use Statement
+
+AI was used throughout this project as a Rust tutor and coding companion. It helped explain concepts from the Rust Reference, suggest code and pseudocode, and troubleshoot errors as the programs were developed in stages. It also helped reinforce key topics such as ownership, borrowing, `Result`, `Option`, and safe concurrency. I wrote and tested the programs, evaluated the suggestions, and made the final decisions about their design and implementation.
+
 ## Program Documentation
 
 ### 1. Feature Examples
