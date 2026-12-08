@@ -7,7 +7,7 @@ Experiment ID: E12
 How does Rust allow multiple parts of a program to temporarily read the same value through shared references?
 
 
-**Program:** [View source](../programs/feature-examples/examples/sharing.rs)
+**Program:** [View source](../../programs/feature-examples/examples/sharing.rs)
 
 **Command:**
 ```bash

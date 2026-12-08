@@ -10,6 +10,27 @@ The project investigates the Rust programming language through three connected p
 
 The documentation found in the individual program directories explains each program's purpose. Each will cover build and run commands, sample input and output, Rust features, design decisions, comparisons with C++ or Python, development challenges, and the useful language features learned.
 
+## Common Topic Coverage
+
+This table links the common requirements to the project's existing examples and substantial programs:
+
+| Topic | Brief explanation | Evidence of Topic |
+|---|---|---|
+| Implementation/tools | Rust is compiled with `rustc`; Cargo handles builds, dependencies, tests, and execution. | Program READMEs, `Cargo.toml` |
+| Types/values | Rust is statically typed, supports inference, explicit conversions, and mutable/immutable bindings. | General examples, feature notes |
+| Scope/lifetime | Variables are scoped, shadowing is allowed, and ownership/lifetimes determine validity. | Guessing game, ownership feature example, language-strength |
+| Control flow | Rust uses conditionals, loops, `match`, and pattern matching. | Pattern-matching feature example, programs |
+| Functions | Functions use explicit parameters/returns; closures and iterator methods provide higher-order behavior. | Closures feature example, program sources |
+| Collections/types | `Vec`, `HashMap`, structs, and enums model collections and domain data. | Both substantial programs |
+| Abstraction/polymorphism | Traits and generics provide shared behavior without traditional class inheritance. | Generic/polymorphic feature example |
+| Errors/missing values | `Result` represents failure and `Option` represents absence; callers match or propagate results. | Error-handling example, both programs |
+| Memory/resources | Ownership, borrowing, moves, cloning, `Rc`, and automatic dropping manage memory. | Ownership, copying, reference-counting notes |
+| Concurrency | Threads process independent files; ownership and separate summaries avoid shared mutable state, and `join()` synchronizes workers. | Language-strength README/source |
+
+
+
+The project is divided into three independent Cargo packages. Each package has its own Cargo.toml, src/main.rs, tests, and supporting examples or input files. The feature demonstrations are organized as Cargo examples rather than internal Rust modules.
+
 ## AI Use Statement
 
 AI was used throughout this project as a Rust tutor and coding companion. It helped explain concepts from the Rust Reference, suggest code and pseudocode, and troubleshoot errors as the programs were developed in stages. It also helped reinforce key topics such as ownership, borrowing, `Result`, `Option`, and safe concurrency. I wrote and tested the programs, evaluated the suggestions, and made the final decisions about their design and implementation.
@@ -18,7 +39,7 @@ AI was used throughout this project as a Rust tutor and coding companion. It hel
 
 ### 1. Feature Examples
 
-These are small Rust examples which demonstrate individual language features such as aownership, borrowing, closures, pattern matching, error handling, reference counting, sharing, and polymorphism.
+These are small Rust examples which demonstrate individual language features such as ownership, borrowing, closures, pattern matching, error handling, reference counting, sharing, and polymorphism.
 
 [Read the feature-examples documentation](programs/feature-examples/README.md)
 
@@ -53,15 +74,12 @@ Along development, experiment notebooks were maintained to record process, make 
 - [Feature-example notebooks](experiment_documentation/feature-examples/)
 - [Common-comparison notebook](experiment_documentation/common-comparison-program/notebook.md)
 - [Language-strength notebook](experiment_documentation/language-strength-program/notebook.md)
-- [Language-strength benchmark notes](experiment_documentation/language-strength-program/benchmark_test.md)
-- [Program documentation template](program-documentation-template.md)
 
 ## Repository Organization
 
 ```text
 comparative-language-study/
 ├── README.md
-├── program-documentation-template.md
 ├── programs/
 │   ├── feature-examples/
 │   │   ├── README.md

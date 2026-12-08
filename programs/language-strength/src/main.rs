@@ -119,13 +119,15 @@ fn main() {
 
         // moves that owned filename into the worker thread.
         // The worker must own the filename because it may continue running after the main loop moves on.
-        let handle = thread::spawn(move || -> Result<FileSummary, std::io::Error> {
-            let contents = read_file(&filename)?;
+        let handle = thread::spawn(move || -> Result<FileSummary, (String, std::io::Error)> {
+            let contents = read_file(&filename).map_err(|error| (filename.clone(), error))?;
             Ok(analyze_contents(&filename, &contents))
         });
 
         handles.push(handle);
     }
+
+    let mut had_error = false;
 
     for handle in handles {
         match handle.join() {
@@ -140,15 +142,21 @@ fn main() {
             }
 
             // The thread finished, but the file reading failed.
-            Ok(Err(error)) => {
-                eprintln!("Worker could not read its file: {}", error);
+            Ok(Err((filename, error))) => {
+                eprintln!("Worker could not read '{}': {}", filename, error);
+                had_error = true;
             }
 
             // The worker thread itself panicked.
             Err(_) => {
                 eprintln!("A worker thread panicked.");
+                had_error = true;
             }
         }
+    }
+
+    if had_error {
+        std::process::exit(1);
     }
 }
 

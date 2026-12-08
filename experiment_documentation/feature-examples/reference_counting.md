@@ -8,7 +8,7 @@ How does Rust let multiple parts of a single threaded program share ownership of
 
 
 
-**Program:** [View source](../programs/feature-examples/examples/reference_counting.rs)
+**Program:** [View source](../../programs/feature-examples/examples/reference_counting.rs)
 
 **Command:**
 ```bash

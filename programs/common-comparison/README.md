@@ -6,11 +6,11 @@
 
 This Common Comparison Program is a Rust text processing application that reads one UTF-8 text file, converts its contents into normalized words, counts how often each word appears, calculates summary statistics, and prints a report. It was developed as a common program for comparing language features across different implementations. It adapts the word analysis portion of the CS315 Project 03 Phase 2, but instead of using that project’s binary search tree and priority queue, it uses Rust’s standard `HashMap` collection.
 
-The program demonstrates file input, command-line validation, strings, collections, functions, error handling, word statistics, unit testing, and formatted output. Its current report includes the filename, total words, unique words, average word length, longest word, and most frequent word with its count. Sorted frequency rows and a list of the top occuring words are not implemented.
+The program demonstrates file input, command-line validation, strings, collections, functions, error handling, word statistics, unit testing, and formatted output. Its current report includes the filename, total words, unique words, average word length, longest word, and most frequent word with its count. Sorted frequency rows and a list of the top occurring words are not implemented.
 
 ### Program category
 
-- Common language comparison program exeriment and build
+- Common language comparison program experiment and build
 
 ### Source code
 
@@ -42,7 +42,7 @@ The program at a glance:
 1. Validates that exactly one input file path was supplied.
 2. Reads the file contents into a `String`.
 3. Tokenizes and normalizes the text into a `Vec<String>`.
-4. Counts repeated words in a `HashMap<String, uszie>`.
+4. Counts repeated words in a `HashMap<String, usize>`.
 5. Calculates total words, unique words, average word length, longest word and most frequent word.
 6. Prints a formatted report containing the filename and results.
 

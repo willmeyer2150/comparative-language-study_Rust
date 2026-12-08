@@ -8,7 +8,7 @@ Can a function inspect a `String` without taking ownership?
 
 **Program:** 
 
-[View source](../programs/feature-examples/examples/borrowing.rs)
+[View source](../../programs/feature-examples/examples/borrowing.rs)
 
 **Command:**
 

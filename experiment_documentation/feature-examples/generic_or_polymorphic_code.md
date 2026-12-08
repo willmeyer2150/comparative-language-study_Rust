@@ -7,7 +7,7 @@ Experiment ID: E13
 How can Rust implement functions to operate with whatever type is supplied when we call the function?
 
 
-**Program:** [View source](../programs/feature-examples/examples/generic_or_polymorphic_code.rs)
+**Program:** [View source](../../programs/feature-examples/examples/generic_or_polymorphic_code.rs)
 
 **Command:**
 ```bash

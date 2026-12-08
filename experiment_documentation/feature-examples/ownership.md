@@ -12,7 +12,7 @@ I predict that passing the `Vec<String>` by value will move ownership of the inv
 
 **Program:** 
 
-[View source](../programs/feature-examples/examples/ownership.rs)
+[View source](../../programs/feature-examples/examples/ownership.rs)
 
 **Command:**
 

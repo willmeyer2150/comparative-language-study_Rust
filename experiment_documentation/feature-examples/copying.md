@@ -8,7 +8,7 @@ How does Rust distinguish automatic copying from explicit cloning?
 
 **Program:** 
 
-[View source](../programs/feature-examples/examples/copying.rs)
+[View source](../../programs/feature-examples/examples/copying.rs)
 
 **Command:**
 

@@ -28,7 +28,7 @@ I suspect there will be rules of declaration around mutable and immutable variab
 
 **Program**
 
-[View the Rust source program](../programs/feature-examples/examples/user-defined_datatype.rs)
+[View the Rust source program](../../programs/feature-examples/examples/user-defined_datatype.rs)
 
 **Output**
 

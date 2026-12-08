@@ -25,7 +25,7 @@ I expect .filter() to keep scores greater than or equal to 70 and discard lower 
 
 **Program**
 
-[View the Rust source program](../programs/feature-examples/examples/closures.rs)
+[View the Rust source program](../../programs/feature-examples/examples/closures.rs)
 
 **Build and Run Command**
 

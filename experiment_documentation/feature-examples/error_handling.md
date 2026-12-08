@@ -6,7 +6,7 @@ Experiment ID: E09
 
 How does Rust represent missing values, recoverable errors, and unrecoverable errors using `Option`, `Result`, and `panic!`?
 
-**Program:** [View source](../programs/feature-examples/examples/error_handling.rs)
+**Program:** [View source](../../programs/feature-examples/examples/error_handling.rs)
 
 **Command:**
 ```bash

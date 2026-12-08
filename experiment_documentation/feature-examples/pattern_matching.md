@@ -6,7 +6,7 @@ Experiment ID: E10
 
 How does Rust use patterns to check and handle different kinds of values while checking all possible branch cases?
 
-**Program:** [View source](../programs/feature-examples/examples/pattern_matching.rs)
+**Program:** [View source](../../programs/feature-examples/examples/pattern_matching.rs)
 
 **Command:**
 ```bash
