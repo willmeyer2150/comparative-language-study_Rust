@@ -19,7 +19,6 @@ I chose to build a Parallel Log-File Analyzer program after learning about Rust 
 ### Development notebook
 
 - Notebook: [`notebook.md`](../../experiment_documentation/language-strength-program/notebook.md)
-- Related experiment notes: [`benchmark_test.md`](../../experiment_documentation/language-strength-program/benchmark_test.md)
 
 ### Current status
 
@@ -68,6 +67,8 @@ Run these commands from:
 ```text
 programs/language-strength
 ```
+
+For a standard build:
 
 ```bash
 cargo build

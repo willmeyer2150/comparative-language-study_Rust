@@ -4,110 +4,141 @@
 
 ### Purpose
 
-[Explain what the program does and why it was selected for the comparative language study.]
-
-This program is written in Rust and demonstrates [main programming task or language-strength question].
+For the feature examples, I chose to create a small Rust playground for demonstrating core language features through independently runnable examples. Each example isolates a concept such as ownership, borrowing, pattern matching, error handling, closures, reference counting, user-defined types, or polymorphism. This collection supports the comparative language study by showing how Rust expresses these features and how its compiler enforces safety, clear ownership, and predictable behavior.
 
 ### Program category
 
-- [ ] Feature examples
-- [ ] Common-language comparison
-- [ ] Language-strength investigation
+- Feature examples for syntax and semantics understanding
 
 ### Source code
 
-- Main source: `[relative path to main.rs]`
-- Supporting source: `[relative paths, if any]`
-- Input files: `[relative input directory, if any]`
+- Main source: [`src/main.rs`](src/main.rs)
+- Supporting source: [`examples/`](examples/), containing one independent Cargo example for each feature demonstration
+- Input files: None
 
 ### Development notebook
 
-- Notebook: `[relative path to notebook.md]`
-- Related experiment notes: `[relative paths]`
+- Experiment notes:
+  - [`borrowing.md`](../../experiment_documentation/feature-examples/borrowing.md)
+  - [`closures.md`](../../experiment_documentation/feature-examples/closures.md)
+  - [`copying.md`](../../experiment_documentation/feature-examples/copying.md)
+  - [`error_handling.md`](../../experiment_documentation/feature-examples/error_handling.md)
+  - [`generic_or_polymorphic_code.md`](../../experiment_documentation/feature-examples/generic_or_polymorphic_code.md)
+  - [`ownership.md`](../../experiment_documentation/feature-examples/ownership.md)
+  - [`pattern_matching.md`](../../experiment_documentation/feature-examples/pattern_matching.md)
+  - [`reference_counting.md`](../../experiment_documentation/feature-examples/reference_counting.md)
+  - [`sharing.md`](../../experiment_documentation/feature-examples/sharing.md)
+  - [`user-defined_datatypes.md`](../../experiment_documentation/feature-examples/user-defined_datatypes.md)
 
 ### Current status
 
-- [ ] Builds successfully
-- [ ] Runs successfully
-- [ ] Unit tests pass
-- [ ] Sample input/output recorded
-- [ ] Documentation complete
+- [X] Builds successfully
+- [X] Runs successfully
+- [X] Unit tests not in place (the package currently contains zero automated tests)
+- [X] Sample input/output recorded
+- [X] Documentation complete
 
 ---
 
-## 2. What the Program Does
+## 2. What These Programs Do
 
-[Describe the program in plain language. Explain what a user supplies, what processing occurs, and what result is produced.]
+These are small, independent Rust programs. Each example demonstrates one language feature through a focused piece of code and prints the result when run.
 
-The program:
+The programs:
 
-1. [First major action]
-2. [Second major action]
-3. [Third major action]
-4. [Final output or result]
+1. Define a small example for a specific Rust feature.
+2. Compile the example with Cargo and Rust's type and safety checks.
+3. Run the example's demonstration code.
+4. Print output showing how the feature behaves.
 
-### Problem or question addressed
+### Problems addressed
 
-[State the practical problem or programming-language question this program addresses.]
-
-For example:
-
-- How can Rust process a common text-processing task?
-- How does Rust make ownership and borrowing explicit?
-- How does Rust handle errors?
-- How does Rust support safe parallel processing?
+This collection of programs allowed me to explore how Rust expresses common programming concepts in ownership and borrowing, error handling and optional values, pattern matching and polymorphism, and how Rust manages shared data and copying.
 
 ---
 
-## 3. Building and Running the Program
+## 3. Building and Running the Programs
 
 ### Requirements
 
-- Rust toolchain: `[version, if relevant]`
-- Cargo
-- `[Other dependencies, if any]`
+- Rust toolchain with Cargo
+- Rust edition 2024
+- No external dependencies
 
 ### Build
 
 Run these commands from:
 
 ```text
-[path to program directory]
+programs/feature-examples
 ```
 
-```
+Build the default binary:
+
+```bash
 cargo build
+```
+
+Build all feature example programs:
+
+```bash
+cargo build --examples
 ```
 
 For an optimized build:
 
-```
+```bash
 cargo build --release
 ```
 
 ### Run
 
-```
-[exact cargo run command]
+Run the default binary:
+
+```bash
+cargo run
 ```
 
-Example:
+The default binary prints `Hello, world!`. 
 
-```
-cargo run -- [arguments]
+The feature demonstrations are separate Cargo examples. Run one by its filename without the `.rs` extension:
+
+```bash
+cargo run --example borrowing
 ```
 
-### Run tests
+Available examples:
 
+```text
+borrowing
+closures
+copying
+error_handling
+generic_or_polymorphic_code
+ownership
+pattern_matching
+reference_counting
+sharing
+user-defined_datatype
 ```
+
+All examples exit successfully in their current default state and print a small
+demonstration result. The `error_handling` example also contains a `panic!` path; uncomment the empty-inventory declaration in its source to use it.
+
+### Run Tests
+
+```bash
 cargo test
 ```
 
+The package currently has no automated tests, so `Cargo` reports zero tests.
+
 ### Optional validation
 
-```
-cargo check
-cargo clippy
+```bash
+cargo check --all-targets
+cargo clippy --all-targets
+cargo fmt --check
 ```
 
 ---
@@ -116,82 +147,60 @@ cargo clippy
 
 ### Input format
 
-[Describe the accepted command-line arguments, files, records, or example values.]
+These programs do not accept command-line arguments or input files. Each example
+uses fixed values defined in its source code to demonstrate a specific Rust
+feature.
 
-Example command:
+Run an example with:
 
-```
-cargo run -- [sample arguments]
-```
-
-Example input file:
-
-```
-[small representative input]
+```bash
+cargo run --example borrowing
 ```
 
-### Input validation
+### Input Validation
 
-Explain how the program handles:
+External input validation does not apply. Some examples demonstrate how Rust handles missing values, parsing errors, ownership errors, and panics through hard coded cases in the source code.
 
-- Missing arguments
-- Extra arguments
-- Empty input
-- Invalid input
-- Missing files
-- Malformed records
-- Other edge cases
+### Sample Output
 
-### Sample output
+Each example prints a small result related to the feature it demonstrates. For example:
 
-```
-[Paste observed output from an actual run.]
+```text
+Alex
+Alex
 ```
 
-### Output explanation
-
-[Explain what the important output lines mean.]
-
-If an error case is relevant, include it separately:
-
-```
-[Observed error output]
-```
-
-State whether the result is:
-
-- [ ] Expected output
-- [ ] Error output
-- [ ] Compile-time error intentionally demonstrated
-- [ ] Benchmark result
+The `borrowing` example prints the same name twice because in the program borrowing does not transfer ownership. Other examples print results involving closures, pattern matching, error handling, reference counting, copying, or user-defined types.
 
 ---
 
 ## 5. Rust Language Features Demonstrated
 
-List the important language features demonstrated by this program. Connect each feature to a specific source location and notebook experiment.
-
 | Rust feature | Where it appears | What it demonstrates |
 | ------------ | ---------------- | -------------------- |
-| `[Feature]` | `[file/function/example]` | `[Explanation]` |
-| `[Feature]` | `[file/function/example]` | `[Explanation]` |
-| `[Feature]` | `[file/function/example]` | `[Explanation]` |
+| Ownership | [`examples/ownership.rs`](examples/ownership.rs) | Shows how passing a `Vec<String>` to a function transfers ownership. |
+| Borrowing | [`examples/borrowing.rs`](examples/borrowing.rs) | Shows how a function can read a borrowed value without taking ownership. |
+| Shared and mutable borrowing | [`examples/sharing.rs`](examples/sharing.rs) | Shows multiple immutable borrows followed by a mutable use of the value. |
+| Copying and cloning | [`examples/copying.rs`](examples/copying.rs) | Compares automatic copying of `i32` values with explicit cloning of `String` values. |
+| Error handling | [`examples/error_handling.rs`](examples/error_handling.rs) | Demonstrates `Option`, `Result`, parsing errors, and panic behavior. |
+| Pattern matching | [`examples/pattern_matching.rs`](examples/pattern_matching.rs) | Demonstrates tuple destructuring and matching `Option` and `Result` values. |
+| Closures and iterators | [`examples/closures.rs`](examples/closures.rs) | Uses a closure with iterator methods to filter and collect values. |
+| User-defined data types | [`examples/user-defined_datatype.rs`](examples/user-defined_datatype.rs) | Defines a `struct` and an `impl` method that operates on it. |
+| Generics and traits | [`examples/generic_or_polymorphic_code.rs`](examples/generic_or_polymorphic_code.rs) | Demonstrates trait implementations, generic functions, and trait objects. |
+| Reference counting | [`examples/reference_counting.rs`](examples/reference_counting.rs) | Uses `Rc<T>` to share ownership and track the number of owners. |
 
-### Feature explanation: [Feature name]
+Each feature is supported by a related experiment note:
 
-[Explain the feature in your own words.]
-
-Relevant code:
-
-```
-[short code excerpt]
-```
-
-This demonstrates that [explanation of the behavior].
-
-The related notebook experiment was:
-
-- `[notebook path or experiment name]`
+- [`borrowing.md`](../../experiment_documentation/feature-examples/borrowing.md)
+- [`closures.md`](../../experiment_documentation/feature-examples/closures.md)
+- [`copying.md`](../../experiment_documentation/feature-examples/copying.md)
+- [`error_handling.md`](../../experiment_documentation/feature-examples/error_handling.md)
+- [`generic_or_polymorphic_code.md`](../../experiment_documentation/feature-examples/generic_or_polymorphic_code.md)
+- [`ownership.md`](../../experiment_documentation/feature-examples/ownership.md)
+- [`pattern_matching.md`](../../experiment_documentation/feature-examples/pattern_matching.md)
+- [`reference_counting.md`](../../experiment_documentation/feature-examples/reference_counting.md)
+- [`sharing.md`](../../experiment_documentation/feature-examples/sharing.md)
+- [`user-defined_datatypes.md`](../../experiment_documentation/feature-examples/user-defined_datatypes.md)
 
 ---
 
@@ -199,105 +208,64 @@ The related notebook experiment was:
 
 ### Decision
 
-[Describe one meaningful design choice.]
+I organized the project as one Cargo package containing multiple small,
+independent example programs. Each example focuses on one Rust feature and is
+based on a canonical implementation from the Rust documentation.
 
-Examples:
-
-- Using `HashMap<String, usize>` for word frequencies
-- Returning `Result<T, E>` from file-reading functions
-- Borrowing text instead of cloning it
-- Using `Option<T>` when a value may not exist
-- Processing files in separate worker threads
-- Using a Rust trait for shared behavior
-- Separating analysis from report formatting
-
-### Alternatives considered
-
-[Explain at least one alternative.]
-
-For example:
-
-- `[Alternative 1]`
-- `[Alternative 2]`
-
-### Reason for the final design
-
-[I selected this design because...]
-
-### Effect on the program
-
-This decision affects the program by:
-
-- [Effect on ownership, safety, clarity, performance, or maintainability]
-- [Effect on the user-visible output]
-- [Effect on testing or future extension]
+I selected this design because separate examples make each feature easier to
+read, run, and compare. The ultimate goal was to achieve standard Rust behavior with simple isolated examples.
 
 ---
 
-## 7. Comparison with C++ or Python
+## 7. Comparison with Python
 
-Compare this program with an equivalent implementation in either C++ or Python.
+### Comparison topics
 
-### Comparison topic
-
-[Choose one or two focused topics, such as error handling, ownership, collections, concurrency, types, or polymorphism.]
-
-| Topic | Rust implementation | C++ or Python comparison |
-| ------- | ------------------- | ------------------------ |
-| `[Topic]` | `[Rust explanation]` | `[C++/Python explanation]` |
-| `[Topic]` | `[Rust explanation]` | `[C++/Python explanation]` |
+| Topic | Rust implementation | Python comparison |
+| ------- | ------------------- | ---------------- |
+| Ownership and borrowing | Rust tracks ownership and borrowing at compile time and prevents invalid use of values. | Python manages object lifetime automatically and allows multiple references to the same object. |
+| Error and optional values | Rust uses explicit types such as `Option<T>` and `Result<T, E>` to represent missing values and recoverable errors. | Python commonly uses `None` for missing values and exceptions for errors. |
+| Types and polymorphism | Rust checks types at compile time and uses traits and generics to define shared behavior. | Python uses dynamic typing and commonly relies on duck typing or inheritance. |
 
 ### Main comparison
 
-[Write a short paragraph comparing how the same task would be implemented in C++ or Python.]
+These examples demonstrate concepts that are often handled more implicitly in
+Python. Rust requires ownership, borrowing, types, and many possible error
+states to be represented explicitly in the program. The equivalent Python
+examples would generally use automatic memory management, dynamic types,
+`None`, exceptions, and ordinary functions or classes.
 
-Rust differs because [specific difference].
-
-The equivalent C++/Python design would likely [specific comparison].
+Rust differs because many invalid operations are rejected before the program
+runs. The equivalent Python design would likely be shorter and more flexible,
+but some errors would only appear during execution.
 
 ### Practical consequence
 
-[Explain why the difference matters for correctness, safety, performance, readability, or programmer effort.]
+Rust's explicit rules improve compile-time safety and make resource and error
+behavior more predictable. Python usually requires less code and is quicker to
+experiment with, but it provides fewer compile-time guarantees about ownership,
+types, and invalid values.
 
 ---
 
 ## 8. Difficulty Encountered
 
-### Difficulty
+### Challenge
 
-[Describe a real difficulty encountered while building the program.]
+The main challenge was learning new Rust syntax and understanding how features work together. In particular, I had to become more comfortable with `match`, method chaining, variable mutability, ownership, and closures.
 
-Examples:
-
-- Understanding ownership after passing a `Vec<String>` to a function
-- Handling apostrophes during tokenization
-- Working with borrowed string slices and lifetimes
-- Designing `Result` and error branches
-- Understanding trait objects
-- Coordinating worker threads
-- Producing deterministic output from a `HashMap`
-
-### Evidence from development
-
-[Describe the failed attempt, compiler error, unexpected output, or revision.]
-
-```
-[Short relevant compiler message or observed behavior]
-```
+Most examples required revisions after compiler errors flagged incorrect
+ownership or mutability assumptions. I also had to adjust to the syntax for
+closures, pattern matching, and chained iterator operations.
 
 ### Resolution
 
-[I resolved the problem by...]
-
-The final implementation uses:
-
-```
-[short relevant code excerpt]
-```
+I resolved these difficulties by working with one feature at a time, reading the
+compiler messages, and comparing each example with canonical Rust examples.
 
 ### What I learned
 
-[Explain what this difficulty taught you about Rust or programming-language design.]
+I learned that Rust requires ownership, mutability, and possible outcomes to be made explicit. This makes the syntax more detailed than languages I already know, but the compiler feedback helped me understand how the program manages values and prevents unsafe operations.
 
 ---
 
@@ -305,64 +273,16 @@ The final implementation uses:
 
 ### Feature
 
-[Identify the Rust feature you found most useful in this program.]
+Ownership and borrowing.
 
 ### Why it was useful
 
-[Explain how the feature improved the program.]
+Ownership and borrowing made it clear which part of the program was using each
+value and whether a function was allowed to modify or take ownership of it.
+This helped prevent unnecessary copying and invalid use of values.
 
-For example:
+### Example
 
-- `Result` made file-reading failures explicit.
-- Borrowing avoided unnecessary copies.
-- `Option` represented the absence of a meaningful result.
-- Pattern matching made possible cases visible.
-- Iterators made collection processing concise.
-- Rust’s thread-safety rules reduced the risk of data races.
-
-### Evidence
-
-[Give a specific function, test, output example, or compiler check showing the feature in use.]
-
----
-
-## 10. Testing and Evidence
-
-### Tests performed
-
-| Test | Command or input | Result |
-| ------------------------ | ----------------- | ---------- |
-| Normal input | `[command/input]` | `[result]` |
-| Empty input | `[command/input]` | `[result]` |
-| Invalid input | `[command/input]` | `[result]` |
-| Missing file or argument | `[command/input]` | `[result]` |
-| Unit tests | `cargo test` | `[result]` |
-
-### Test limitations
-
-[State what was not tested or what the tests do not prove.]
-
-For benchmarked programs:
-
-- Input files: `[files]`
-- Sequential runs: `[number]`
-- Parallel runs: `[number]`
-- Measurement method: `[method]`
-- Result: `[brief result]`
-- Interpretation: [Avoid claiming a speedup unless the evidence supports it.]
-
----
-
-## 11. Limitations and Possible Improvements
-
-The current program does not yet:
-
-- [Limitation]
-- [Limitation]
-- [Limitation]
-
-Possible future improvements include:
-
-- [Improvement]
-- [Improvement]
-- [Improvement]
+The `borrowing.rs` example passes `&customer_name` to `show_name`, allowing
+`customer_name` to be used again after the function call. The program compiles
+successfully while demonstrating this borrowing behavior.

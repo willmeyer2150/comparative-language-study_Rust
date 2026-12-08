@@ -6,8 +6,7 @@ fn receive_inventory(inventory: Vec<String>) {
 }
 
 fn main() {
-    let fruits: Vec<String> = 
-    vec![
+    let fruits: Vec<String> = vec![
         String::from("apples"),
         String::from("bananas"),
         String::from("oranges"),

@@ -22,7 +22,6 @@ The program demonstrates file input, command-line validation, strings, collectio
 ### Development notebook
 
 - Notebook: [`notebook.md`](../../experiment_documentation/common-comparison-program/notebook.md)
-- Related experiment notes: None
 
 ### Current status
 

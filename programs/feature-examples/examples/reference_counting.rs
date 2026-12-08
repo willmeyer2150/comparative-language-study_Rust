@@ -6,7 +6,7 @@ use std::rc::Rc;
 enum List {
     // End of the list
     Nil,
-    
+
     // Stores an integer and a reference counted pointer to the rest of the list.
     Cons(i32, Rc<List>),
 }

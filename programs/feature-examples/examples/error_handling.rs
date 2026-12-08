@@ -1,12 +1,10 @@
 // Option to represent whether item_name value exists.
 fn find_price(item_name: &str) -> Option<i32> {
-
     if item_name == "apples" {
         Some(450)
     } else {
         None
     }
-    
 }
 
 fn parse_quantity(input: &str) -> Result<i32, std::num::ParseIntError> {
@@ -21,7 +19,7 @@ fn require_inventory(inventory: &[String]) {
 
 fn main() {
     let inventory = vec![String::from("apples")];
-    
+
     // Uncomment this line to confirm panic behavior.
     // let inventory: Vec<String> = vec![];
     require_inventory(&inventory);

@@ -1,4 +1,4 @@
-/* This program covers user-defined datatypes including a struct, 
+/* This program covers user-defined datatypes including a struct,
 fields that define it and an impl method.*/
 
 // House is a user-defined type storing square footage and selling price.
@@ -29,7 +29,7 @@ fn main() {
 
     // Output the house's square footage
     println!("{}", small_house.square_feet);
-    
+
     // Output the house's selling price
     println!("{}", small_house.selling_price);
 

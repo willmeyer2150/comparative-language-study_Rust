@@ -13,7 +13,7 @@ fn main() {
 
     // Create an owned String with an explicit String type.
     let original_name: String = String::from("Ana");
-    
+
     // clone() creates a separate owned String.
     let duplicate_name: String = original_name.clone();
 

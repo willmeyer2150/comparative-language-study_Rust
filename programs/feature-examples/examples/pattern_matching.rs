@@ -19,7 +19,8 @@ fn main() {
         println!("You get an oatmeal-raisin cookie");
     } else if is_Friday {
         println!("Friday is chocolate-chip day!");
-    } else if let Ok(age) = age { // checks whether the Result is Ok and extracts the age.
+    } else if let Ok(age) = age {
+        // checks whether the Result is Ok and extracts the age.
         if age > 40 {
             println!("You can have any cookie you want!");
         } else {
@@ -28,5 +29,4 @@ fn main() {
     } else {
         println!("I guess there are no more cookies");
     }
-
 }

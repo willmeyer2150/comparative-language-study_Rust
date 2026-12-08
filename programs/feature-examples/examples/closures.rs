@@ -4,13 +4,10 @@ fn main() {
 
     let passing_scores: Vec<i32> = scores
         .iter() // visits the score in the vector
-    
         .copied() // gives the next steps integer values instead of reference to the integers
-    
-        .filter(|score| *score >= 70) // keeps only values that pass the condition    
+        .filter(|score| *score >= 70) // keeps only values that pass the condition
         /*|score| *score >= 70 is the closure: it tells filter what "passing" means. filter gives the closure
         a reference to each value, so *score accesses the integer itself. */
-
         .collect(); // gathers the values that passed into a new vector
 
     let average = passing_scores.iter().sum::<i32>() as f64 / passing_scores.len() as f64;
